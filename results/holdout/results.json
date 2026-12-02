@@ -1,0 +1,214 @@
+{
+  "split": "holdout",
+  "n": 166,
+  "positives_pH_lt_7.15": 32,
+  "positives_pH_lt_7.05": 13,
+  "caesarean": 14,
+  "config_frozen_at": "2026-12-02T12:45:04+00:00",
+  "chosen_model": "lr",
+  "discrimination_all": {
+    "B0_figo_rule": {
+      "auroc": {
+        "point": 0.6394589552238806,
+        "lo": 0.5370291841775336,
+        "hi": 0.7338513310714537
+      },
+      "auprc": {
+        "point": 0.27484813837288957,
+        "lo": 0.17845238159499238,
+        "hi": 0.401132010020294
+      }
+    },
+    "B1_logreg_figo": {
+      "auroc": {
+        "point": 0.728311567164179,
+        "lo": 0.6216775736219482,
+        "hi": 0.8296876500472014
+      },
+      "auprc": {
+        "point": 0.5186749316477548,
+        "lo": 0.3461768606587033,
+        "hi": 0.6797404832160023
+      }
+    },
+    "B2_gbm_full": {
+      "auroc": {
+        "point": 0.7884794776119404,
+        "lo": 0.69312587535014,
+        "hi": 0.872914771542134
+      },
+      "auprc": {
+        "point": 0.4841737005935595,
+        "lo": 0.3347715352206851,
+        "hi": 0.6648625539582885
+      }
+    },
+    "CTG_Escalate": {
+      "auroc": {
+        "point": 0.7388059701492536,
+        "lo": 0.6280188667698741,
+        "hi": 0.8335241596638655
+      },
+      "auprc": {
+        "point": 0.4725234578619393,
+        "lo": 0.3156353682766909,
+        "hi": 0.6423530105722688
+      }
+    }
+  },
+  "discrimination_answered": {
+    "B0_figo_rule": {
+      "auroc": {
+        "point": 0.6565714285714286,
+        "lo": 0.5458543955088989,
+        "hi": 0.7620044191919193
+      }
+    },
+    "B1_logreg_figo": {
+      "auroc": {
+        "point": 0.7485714285714284,
+        "lo": 0.632081615073659,
+        "hi": 0.8571608946608946
+      }
+    },
+    "B2_gbm_full": {
+      "auroc": {
+        "point": 0.774,
+        "lo": 0.6684289925313839,
+        "hi": 0.8737036115916954
+      }
+    },
+    "CTG_Escalate": {
+      "auroc": {
+        "point": 0.7237142857142858,
+        "lo": 0.6000539414208802,
+        "hi": 0.8365109277430866
+      }
+    }
+  },
+  "paired_auroc_difference_all": {
+    "CTG_Escalate_minus_B0_figo_rule": {
+      "point": 0.09934701492537301,
+      "lo": 0.018367499719066604,
+      "hi": 0.18184587813620087,
+      "p_le_0": 0.004
+    },
+    "CTG_Escalate_minus_B1_logreg_figo": {
+      "point": 0.010494402985074647,
+      "lo": -0.06208954575470044,
+      "hi": 0.08841696535244946,
+      "p_le_0": 0.434
+    },
+    "CTG_Escalate_minus_B2_gbm_full": {
+      "point": -0.04967350746268673,
+      "lo": -0.12808533628505175,
+      "hi": 0.015183107177444154,
+      "p_le_0": 0.928
+    }
+  },
+  "ctg_escalate_policy": {
+    "threshold": 0.28594610290924577,
+    "abstain_if_fhr_loss_above": 0.45,
+    "escalate_per_100": 18.1,
+    "check_transducer_per_100": 7.8,
+    "continue_per_100": 74.1,
+    "missed_acidemic_per_100": 9.0,
+    "acidemic_routed_to_check_transducer_per_100": 2.4,
+    "missed_acidemic": "15 of 32",
+    "answered_confusion": {
+      "tp": 13,
+      "fn": 15,
+      "fp": 17,
+      "tn": 108,
+      "sensitivity": 0.4642857142857143,
+      "specificity": 0.864,
+      "ppv": 0.43333333333333335
+    }
+  },
+  "b0_policy_all": {
+    "escalate_per_100": 13.9,
+    "missed_acidemic_per_100": 13.9,
+    "missed_acidemic": "23 of 32",
+    "confusion": {
+      "tp": 9,
+      "fn": 23,
+      "fp": 14,
+      "tn": 120,
+      "sensitivity": 0.28125,
+      "specificity": 0.8955223880597015,
+      "ppv": 0.391304347826087
+    }
+  },
+  "b0_policy_answered": {
+    "tp": 9,
+    "fn": 19,
+    "fp": 14,
+    "tn": 111,
+    "sensitivity": 0.32142857142857145,
+    "specificity": 0.888,
+    "ppv": 0.391304347826087
+  },
+  "sensitivity_at_b0_specificity_answered": {
+    "b0_specificity": 0.888,
+    "b0_sensitivity": 0.32142857142857145,
+    "CTG_Escalate": 0.42857142857142855,
+    "B1_logreg_figo": 0.5714285714285714,
+    "B2_gbm_full": 0.42857142857142855
+  },
+  "secondary_pH_lt_7.05": {
+    "auroc": {
+      "B0_figo_rule": {
+        "point": 0.7124183006535947,
+        "lo": 0.5497679114108489,
+        "hi": 0.8383794031311155
+      },
+      "B1_logreg_figo": {
+        "point": 0.758169934640523,
+        "lo": 0.5602564102564103,
+        "hi": 0.9225983208130799
+      },
+      "B2_gbm_full": {
+        "point": 0.8994469582704878,
+        "lo": 0.8395597797239915,
+        "hi": 0.9492208804051423
+      },
+      "CTG_Escalate": {
+        "point": 0.8195072900955255,
+        "lo": 0.6639491248336474,
+        "hi": 0.9299211590296496
+      }
+    },
+    "ctg_escalate_missed": "3 of 13",
+    "ctg_escalate_check_transducer": 2,
+    "b0_missed": "8 of 13"
+  },
+  "calibration": {
+    "ece_10bin": 0.06372693311253945,
+    "mean_predicted": 0.19198094088220305,
+    "observed_rate": 0.1927710843373494
+  },
+  "abstained": {
+    "n": 13,
+    "positives": 4,
+    "ctg_escalate_auroc_if_scored": 0.8333333333333335,
+    "would_have_escalated": 5
+  },
+  "subgroups": {
+    "vaginal": {
+      "n": 152,
+      "positives": 27,
+      "auroc_ctg_escalate": 0.7016296296296296,
+      "auroc_b0": 0.6063703703703703,
+      "missed": 14,
+      "escalate_per_100": 18.4
+    },
+    "caesarean": {
+      "n": 14,
+      "positives": 5,
+      "auroc_ctg_escalate": 1.0,
+      "auroc_b0": 0.8666666666666667,
+      "missed": 1,
+      "escalate_per_100": 14.3
+    }
+  }
+}

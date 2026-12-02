@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+data/ctu-uhb/
+data/raw/
+figures/sanity/
+results/dev/
+*.pyc
+.DS_Store
+data/jnu-ctg/
+data/ctg_corpus/
+.claude/
+results/benchmark/run_backup/
+.env

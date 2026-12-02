@@ -1,0 +1,80 @@
+frozen_at: '2026-12-02T12:45:04+00:00'
+seed: 20261204
+label: umbilical artery pH < 7.15 (primary); pH < 7.05 secondary
+window_minutes: 60
+holdout_ids_sha256: 144842a89a80cc200c73ff94b7ec86102f846a1a5b00e5f709c23eb9b7cc23f6
+models_sha256: 0bc360a4b11b62130695371ed760eb1eca30e8252cc38329b564d531850e0962
+abstain_if_fhr_loss_above: 0.45
+escalate_if_probability_above: 0.28594610290924577
+threshold_rule: match B0 (FIGO pathological) specificity on answered dev traces, out-of-fold
+model_selection:
+  candidates:
+    mean: 0.6676966169197777
+    lr: 0.6997242767736006
+  chosen_mode: lr
+  rule: highest mean dev-CV AUROC (5x5 repeated stratified folds)
+dev:
+  n: 386
+  positives: 73
+  cv:
+    B0_figo_rule:
+      auroc: 0.641275329336076
+      auprc: 0.26254431963665503
+    B1_logreg_figo:
+      auroc_mean: 0.6812902096371831
+      auroc_sd: 0.006980050687908781
+      auprc_mean: 0.3963656548090131
+    B2_gbm_full:
+      auroc_mean: 0.6069499759289247
+      auroc_sd: 0.014686480515473662
+      auprc_mean: 0.2919633044161114
+    LR_full:
+      auroc_mean: 0.6997242767736006
+      auroc_sd: 0.006955452737967439
+      auprc_mean: 0.43073985467664055
+    CTG_Escalate_raw:
+      auroc_mean: 0.6676966169197777
+      auroc_sd: 0.013669204274669439
+      auprc_mean: 0.3666939032871291
+  abstention_curve:
+  - cutoff: 0.25
+    abstain_rate: 0.3341968911917098
+    auroc_answered: 0.7451827242524917
+    auroc_abstained: 0.6418696510862409
+  - cutoff: 0.3
+    abstain_rate: 0.2098445595854922
+    auroc_answered: 0.6923921568627451
+    auroc_abstained: 0.7188905547226386
+  - cutoff: 0.35
+    abstain_rate: 0.1424870466321243
+    auroc_answered: 0.6950590471019411
+    auroc_abstained: 0.7157142857142857
+  - cutoff: 0.4
+    abstain_rate: 0.09067357512953367
+    auroc_answered: 0.7136636459927033
+    auroc_abstained: 0.6466666666666667
+  - cutoff: 0.45
+    abstain_rate: 0.04663212435233166
+    auroc_answered: 0.7206517269736842
+    auroc_abstained: 0.5802469135802469
+  - cutoff: 0.5
+    abstain_rate: 0.031088082901554404
+    auroc_answered: 0.6997789311803153
+    auroc_abstained: 0.7714285714285715
+  - cutoff: 0.55
+    abstain_rate: 0.005181347150259086
+    auroc_answered: 0.7003650284900285
+    auroc_abstained: null
+  - cutoff: 0.6
+    abstain_rate: 0.0
+    auroc_answered: 0.704669788612193
+    auroc_abstained: null
+  b0_specificity_answered: 0.8585526315789473
+  policy_at_threshold_oof:
+    tp: 27
+    fn: 37
+    fp: 43
+    tn: 261
+    sensitivity: 0.421875
+    specificity: 0.8585526315789473
+    ppv: 0.38571428571428573

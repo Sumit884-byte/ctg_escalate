@@ -1,0 +1,178 @@
+{
+  "dataset": "JNU-CTG v1.0.0 (Zenodo 10.5281/zenodo.21800730, CC BY 4.0)",
+  "unit": "one recording (first listed) per pregnancy; 30-minute antepartum window",
+  "holdout_sha256": "8fe8559761307f107353638330e85e3387ee697079ebc5c55a53f8ce6fa8e6eb",
+  "E1_rule_vs_expert_all": {
+    "n": 12606,
+    "expert_abnormal_rate": 0.5282405203871172,
+    "rule_abnormal_rate": 0.06615897191813422,
+    "agreement": 0.5225289544661272,
+    "cohen_kappa": 0.08967093833960416,
+    "rule_sensitivity_for_expert_abnormal": 0.1106772788707013,
+    "rule_specificity": 0.9836892550865983,
+    "rule_class_counts": {
+      "0": 11772,
+      "1": 670,
+      "2": 164
+    }
+  },
+  "E1_lr_features_predict_expert_label_holdout": {
+    "n": 3782,
+    "auroc": {
+      "point": 0.8354975944373526,
+      "lo": 0.8232344906932072,
+      "hi": 0.8479210562645448
+    },
+    "auroc_rule_class": 0.5461577791483405
+  },
+  "E2_frozen_ctu_model": {
+    "n_all": 12568,
+    "asphyxia_all": 91,
+    "auroc_all": {
+      "point": 0.48536868277190476,
+      "lo": 0.420611560899709,
+      "hi": 0.5475156878626994
+    },
+    "auroc_holdout": {
+      "point": 0.456100770821583,
+      "lo": 0.3546656357274918,
+      "hi": 0.5538095593278671
+    },
+    "b0_rule_auroc_all": 0.49951559220614283,
+    "expert_figo_auroc_all": 0.5106393566359905,
+    "frozen_policy_all": {
+      "check_transducer_per_1000": 18.1,
+      "escalate_per_1000": 16.1,
+      "answered_confusion": {
+        "tp": 3,
+        "fn": 87,
+        "fp": 199,
+        "tn": 12051,
+        "sensitivity": 0.03333333333333333,
+        "specificity": 0.9837551020408163,
+        "ppv": 0.01485148514851485
+      }
+    },
+    "mean_predicted_risk": 0.13041237730835817,
+    "observed_rate": 0.0072406110757479315
+  },
+  "E3_retrained": {
+    "dev": {
+      "n": 8798,
+      "asphyxia": 64,
+      "cv": {
+        "B1_logreg_figo": {
+          "auroc_mean": 0.5069335117548278,
+          "auroc_sd": 0.016677986622486148
+        },
+        "LR_full": {
+          "auroc_mean": 0.4711114609571789,
+          "auroc_sd": 0.018103460994376482
+        },
+        "GBM_full": {
+          "auroc_mean": 0.5719974262460881,
+          "auroc_sd": 0.012348126844216666
+        },
+        "expert_figo_label": {
+          "auroc": 0.5035457694069154
+        },
+        "B0_figo_rule": {
+          "auroc": 0.49832550950309135
+        }
+      },
+      "chosen": "GBM_full",
+      "threshold_rule": "match expert-FIGO 'abnormal' specificity on dev, out-of-fold",
+      "expert_specificity_dev": 0.475841538813831,
+      "threshold": 0.004129537335648686
+    },
+    "holdout": {
+      "n": 3770,
+      "asphyxia": 27,
+      "apgar1_le7": 81,
+      "auroc": {
+        "CTG_Escalate_JNU": {
+          "point": 0.5203639386113338,
+          "lo": 0.40747313452579986,
+          "hi": 0.6293867257090328
+        },
+        "B1_logreg_figo": {
+          "point": 0.512987205747024,
+          "lo": 0.3988267486119596,
+          "hi": 0.6179962647613144
+        },
+        "LR_full": {
+          "point": 0.5064564965713777,
+          "lo": 0.3860238162696135,
+          "hi": 0.6166554583904323
+        },
+        "expert_figo_label": {
+          "point": 0.5275279286767398,
+          "lo": 0.4300692826635605,
+          "hi": 0.6141849814554932
+        },
+        "B0_figo_rule": {
+          "point": 0.5023550133087937,
+          "lo": 0.46406553641664083,
+          "hi": 0.5541849362915127
+        },
+        "frozen_CTU_model": {
+          "point": 0.456100770821583,
+          "lo": 0.3546656357274918,
+          "hi": 0.5538095593278671
+        }
+      },
+      "auprc": {
+        "CTG_Escalate_JNU": 0.008787081032368173,
+        "B1_logreg_figo": 0.007798528706176793,
+        "LR_full": 0.008725112363772176,
+        "expert_figo_label": 0.0075930586098579035,
+        "B0_figo_rule": 0.007205517363229205,
+        "frozen_CTU_model": 0.006568238670758068
+      },
+      "auroc_secondary_apgar1_le7": {
+        "CTG_Escalate_JNU": 0.48565648642578685,
+        "B1_logreg_figo": 0.4849240588221491,
+        "LR_full": 0.506186247791823,
+        "expert_figo_label": 0.5469625204895365,
+        "B0_figo_rule": 0.5215940440395143,
+        "frozen_CTU_model": 0.4720588087408614
+      },
+      "paired_vs_expert": {
+        "point": -0.007163990065406023,
+        "lo": -0.16695249252905858,
+        "hi": 0.1650452070489446,
+        "p_le_0": 0.548
+      },
+      "paired_vs_b0": {
+        "point": 0.018008925302540058,
+        "lo": -0.1074690654550072,
+        "hi": 0.13122364552568988,
+        "p_le_0": 0.386
+      },
+      "policy_per_1000": {
+        "model_alerts": 524.1,
+        "model_missed_asphyxia": "11 of 27",
+        "model": {
+          "tp": 16,
+          "fn": 11,
+          "fp": 1960,
+          "tn": 1783,
+          "sensitivity": 0.5925925925925926,
+          "specificity": 0.4763558642799893,
+          "ppv": 0.008097165991902834
+        },
+        "expert_abnormal_alerts": 537.9,
+        "expert_missed_asphyxia": "11 of 27",
+        "expert": {
+          "tp": 16,
+          "fn": 11,
+          "fp": 2012,
+          "tn": 1731,
+          "sensitivity": 0.5925925925925926,
+          "specificity": 0.462463264760887,
+          "ppv": 0.007889546351084813
+        }
+      }
+    }
+  }
+}

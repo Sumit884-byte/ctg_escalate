@@ -1,0 +1,231 @@
+{
+  "protocol": "benchmark/README.md",
+  "holdout_sha256": "144842a89a80cc200c73ff94b7ec86102f846a1a5b00e5f709c23eb9b7cc23f6",
+  "n": 166,
+  "positives": 32,
+  "dev_cv_auroc_oof": {
+    "M1_MCNN": 0.6824806337257646,
+    "M2_ResNet1D": 0.6459801304214626,
+    "M3_PatchTST_scratch": 0.5335025602871023,
+    "M4_PatchTST_pretrained": 0.5449691452579981
+  },
+  "folds": {
+    "M1_MCNN": [
+      {
+        "fold": 0,
+        "val_auroc": 0.714,
+        "epochs": 18
+      },
+      {
+        "fold": 1,
+        "val_auroc": 0.683,
+        "epochs": 14
+      },
+      {
+        "fold": 2,
+        "val_auroc": 0.792,
+        "epochs": 20
+      },
+      {
+        "fold": 3,
+        "val_auroc": 0.883,
+        "epochs": 25
+      },
+      {
+        "fold": 4,
+        "val_auroc": 0.664,
+        "epochs": 22
+      }
+    ],
+    "M2_ResNet1D": [
+      {
+        "fold": 0,
+        "val_auroc": 0.735,
+        "epochs": 24
+      },
+      {
+        "fold": 1,
+        "val_auroc": 0.711,
+        "epochs": 19
+      },
+      {
+        "fold": 2,
+        "val_auroc": 0.752,
+        "epochs": 12
+      },
+      {
+        "fold": 3,
+        "val_auroc": 0.868,
+        "epochs": 17
+      },
+      {
+        "fold": 4,
+        "val_auroc": 0.59,
+        "epochs": 14
+      }
+    ],
+    "M3_PatchTST_scratch": [
+      {
+        "fold": 0,
+        "val_auroc": 0.545,
+        "epochs": 12
+      },
+      {
+        "fold": 1,
+        "val_auroc": 0.59,
+        "epochs": 24
+      },
+      {
+        "fold": 2,
+        "val_auroc": 0.601,
+        "epochs": 29
+      },
+      {
+        "fold": 3,
+        "val_auroc": 0.637,
+        "epochs": 18
+      },
+      {
+        "fold": 4,
+        "val_auroc": 0.632,
+        "epochs": 14
+      }
+    ],
+    "M4_PatchTST_pretrained": [
+      {
+        "fold": 0,
+        "val_auroc": 0.623,
+        "epochs": 12
+      },
+      {
+        "fold": 1,
+        "val_auroc": 0.699,
+        "epochs": 14
+      },
+      {
+        "fold": 2,
+        "val_auroc": 0.522,
+        "epochs": 12
+      },
+      {
+        "fold": 3,
+        "val_auroc": 0.74,
+        "epochs": 13
+      },
+      {
+        "fold": 4,
+        "val_auroc": 0.609,
+        "epochs": 27
+      }
+    ]
+  },
+  "holdout": {
+    "CTG_Escalate (ours, frozen)": {
+      "auroc": {
+        "point": 0.7388059701492536,
+        "lo": 0.6280188667698741,
+        "hi": 0.8335241596638655
+      },
+      "auprc": 0.4725234578619393,
+      "minus_ctg_escalate": null
+    },
+    "B0 FIGO rule": {
+      "auroc": {
+        "point": 0.6394589552238806,
+        "lo": 0.5370291841775336,
+        "hi": 0.7338513310714537
+      },
+      "auprc": 0.27484813837288957,
+      "minus_ctg_escalate": {
+        "point": -0.09934701492537301,
+        "lo": -0.1818458781362009,
+        "hi": -0.01836749971906663,
+        "p_le_0": 0.996
+      }
+    },
+    "B1 LR 7 FIGO features": {
+      "auroc": {
+        "point": 0.728311567164179,
+        "lo": 0.6216775736219482,
+        "hi": 0.8296876500472014
+      },
+      "auprc": 0.5186749316477548,
+      "minus_ctg_escalate": {
+        "point": -0.010494402985074647,
+        "lo": -0.08841696535244946,
+        "hi": 0.06208954575470044,
+        "p_le_0": 0.567
+      }
+    },
+    "B2 GBM 29 features": {
+      "auroc": {
+        "point": 0.7884794776119404,
+        "lo": 0.69312587535014,
+        "hi": 0.872914771542134
+      },
+      "auprc": 0.4841737005935595,
+      "minus_ctg_escalate": {
+        "point": 0.04967350746268673,
+        "lo": -0.015183107177444175,
+        "hi": 0.12808533628505175,
+        "p_le_0": 0.076
+      }
+    },
+    "M1_MCNN": {
+      "auroc": {
+        "point": 0.7276119402985073,
+        "lo": 0.6274307382936514,
+        "hi": 0.8171658209166759
+      },
+      "auprc": 0.39940814575433914,
+      "minus_ctg_escalate": {
+        "point": -0.011194029850746356,
+        "lo": -0.09111557409873676,
+        "hi": 0.07945224159898094,
+        "p_le_0": 0.596
+      }
+    },
+    "M2_ResNet1D": {
+      "auroc": {
+        "point": 0.7329757462686567,
+        "lo": 0.6306171550075558,
+        "hi": 0.8299038212831996
+      },
+      "auprc": 0.4702035793643181,
+      "minus_ctg_escalate": {
+        "point": -0.005830223880596952,
+        "lo": -0.08742245488444088,
+        "hi": 0.088630729679217,
+        "p_le_0": 0.55
+      }
+    },
+    "M3_PatchTST_scratch": {
+      "auroc": {
+        "point": 0.6604477611940298,
+        "lo": 0.5387619288606132,
+        "hi": 0.7674353832442067
+      },
+      "auprc": 0.40077323004246646,
+      "minus_ctg_escalate": {
+        "point": -0.07835820895522383,
+        "lo": -0.20218635537579321,
+        "hi": 0.044637975527910385,
+        "p_le_0": 0.888
+      }
+    },
+    "M4_PatchTST_pretrained": {
+      "auroc": {
+        "point": 0.6884328358208955,
+        "lo": 0.5721747002997003,
+        "hi": 0.7920464449155394
+      },
+      "auprc": 0.3324591209281983,
+      "minus_ctg_escalate": {
+        "point": -0.050373134328358105,
+        "lo": -0.14385504000500307,
+        "hi": 0.0478301467507178,
+        "p_le_0": 0.841
+      }
+    }
+  }
+}

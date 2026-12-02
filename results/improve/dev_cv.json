@@ -1,0 +1,72 @@
+{
+  "scope": "development set only (386 labours, 73 acidemic); held-out untouched",
+  "cv": "RepeatedStratifiedKFold 5x5 seed 20261204, nested inner 5-fold for hyperparameters",
+  "candidates": {
+    "v1_LR_C0.1 (frozen recipe)": {
+      "pooled_auroc_mean": 0.6997242767736006,
+      "pooled_auroc_sd": 0.006955452737967439,
+      "per_fold_auroc_mean": 0.702976324580011,
+      "minus_v1_per_fold_mean": 0.0,
+      "folds_better_than_v1": 0
+    },
+    "LR_L2_nested_C": {
+      "pooled_auroc_mean": 0.6901045997636659,
+      "pooled_auroc_sd": 0.011681573383134965,
+      "per_fold_auroc_mean": 0.6977729012752054,
+      "minus_v1_per_fold_mean": -0.0052034233048057895,
+      "folds_better_than_v1": 7
+    },
+    "LR_elasticnet_nested_C": {
+      "pooled_auroc_mean": 0.6744890367193312,
+      "pooled_auroc_sd": 0.010141861623388003,
+      "per_fold_auroc_mean": 0.6858974471509033,
+      "minus_v1_per_fold_mean": -0.017078877429107832,
+      "folds_better_than_v1": 5
+    },
+    "spline_LR_nested_C": {
+      "pooled_auroc_mean": 0.6729397347805156,
+      "pooled_auroc_sd": 0.006266095671130532,
+      "per_fold_auroc_mean": 0.6964658035257115,
+      "minus_v1_per_fold_mean": -0.006510521054299838,
+      "folds_better_than_v1": 10
+    },
+    "GBM_nested": {
+      "pooled_auroc_mean": 0.6298218740426277,
+      "pooled_auroc_sd": 0.01813821418789216,
+      "per_fold_auroc_mean": 0.636692365835223,
+      "minus_v1_per_fold_mean": -0.06628395874478824,
+      "folds_better_than_v1": 1
+    },
+    "MCNN (inner early stop)": {
+      "pooled_auroc_mean": 0.6276160882314323,
+      "pooled_auroc_sd": 0.03770906552293045,
+      "per_fold_auroc_mean": 0.6343934849925633,
+      "minus_v1_per_fold_mean": -0.06858283958744786,
+      "folds_better_than_v1": 7
+    },
+    "v1_LR + MCNN rank-average": {
+      "pooled_auroc_mean": 0.6935795877281281,
+      "pooled_auroc_sd": 0.024479376642402576,
+      "per_fold_auroc_mean": 0.6919709360446689,
+      "minus_v1_per_fold_mean": -0.011005388535342435,
+      "folds_better_than_v1": 11
+    }
+  },
+  "gate": {
+    "v1 gate (total loss <= 0.45)": {
+      "abstain_rate": 0.04663212435233166,
+      "auroc_answered": 0.7206517269736842,
+      "acidemic_abstained": 9
+    },
+    "+ last 10 min loss <= 0.5": {
+      "abstain_rate": 0.3031088082901554,
+      "auroc_answered": 0.6821599453178401,
+      "acidemic_abstained": 35
+    },
+    "+ last 20 min loss <= 0.5": {
+      "abstain_rate": 0.20725388601036265,
+      "auroc_answered": 0.723122350090854,
+      "acidemic_abstained": 21
+    }
+  }
+}

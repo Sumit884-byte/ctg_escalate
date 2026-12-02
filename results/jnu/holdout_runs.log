@@ -1,0 +1,2 @@
+{"note": "run 0 crashed (TypeError parsing apgar_1min) before any holdout metric was computed or displayed; fixed parsing and re-ran"}
+{"utc": "2026-12-02T14:24:45+00:00", "rerun_reason": "run 0 crashed on Apgar parsing before any result was produced", "holdout_sha256": "8fe8559761307f107353638330e85e3387ee697079ebc5c55a53f8ce6fa8e6eb"}

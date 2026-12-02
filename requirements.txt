@@ -1,0 +1,13 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+wfdb>=4.1
+matplotlib>=3.8
+pyyaml>=6.0
+gradio>=4.40
+tabulate>=0.9
+# demo video only (python video/make_video.py); also needs Kokoro model files, see video/narrated_video.py
+kokoro-onnx>=0.4
+soundfile>=0.12
+torch  # benchmark/ only

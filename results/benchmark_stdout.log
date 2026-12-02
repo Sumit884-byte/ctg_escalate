@@ -1,0 +1,29 @@
+M1_MCNN {'fold': 0, 'val_auroc': 0.714, 'epochs': 18}
+M1_MCNN {'fold': 1, 'val_auroc': 0.683, 'epochs': 14}
+M1_MCNN {'fold': 2, 'val_auroc': 0.792, 'epochs': 20}
+M1_MCNN {'fold': 3, 'val_auroc': 0.883, 'epochs': 25}
+M1_MCNN {'fold': 4, 'val_auroc': 0.664, 'epochs': 22}
+M2_ResNet1D {'fold': 0, 'val_auroc': 0.735, 'epochs': 24}
+M2_ResNet1D {'fold': 1, 'val_auroc': 0.711, 'epochs': 19}
+M2_ResNet1D {'fold': 2, 'val_auroc': 0.752, 'epochs': 12}
+M2_ResNet1D {'fold': 3, 'val_auroc': 0.868, 'epochs': 17}
+M2_ResNet1D {'fold': 4, 'val_auroc': 0.59, 'epochs': 14}
+M3_PatchTST_scratch {'fold': 0, 'val_auroc': 0.545, 'epochs': 12}
+M3_PatchTST_scratch {'fold': 1, 'val_auroc': 0.59, 'epochs': 24}
+M3_PatchTST_scratch {'fold': 2, 'val_auroc': 0.601, 'epochs': 29}
+M3_PatchTST_scratch {'fold': 3, 'val_auroc': 0.637, 'epochs': 18}
+M3_PatchTST_scratch {'fold': 4, 'val_auroc': 0.632, 'epochs': 14}
+M4_PatchTST_pretrained {'fold': 0, 'val_auroc': 0.623, 'epochs': 12}
+M4_PatchTST_pretrained {'fold': 1, 'val_auroc': 0.699, 'epochs': 14}
+M4_PatchTST_pretrained {'fold': 2, 'val_auroc': 0.522, 'epochs': 12}
+M4_PatchTST_pretrained {'fold': 3, 'val_auroc': 0.74, 'epochs': 13}
+M4_PatchTST_pretrained {'fold': 4, 'val_auroc': 0.609, 'epochs': 27}
+dev CV AUROC (out-of-fold): {'M1_MCNN': 0.682, 'M2_ResNet1D': 0.646, 'M3_PatchTST_scratch': 0.534, 'M4_PatchTST_pretrained': 0.545}
+CTG_Escalate (ours, frozen)    AUROC 0.739 (0.628-0.834)
+B0 FIGO rule                   AUROC 0.639 (0.537-0.734)  vs ours -0.099 (-0.182 to -0.018)
+B1 LR 7 FIGO features          AUROC 0.728 (0.622-0.830)  vs ours -0.010 (-0.088 to +0.062)
+B2 GBM 29 features             AUROC 0.788 (0.693-0.873)  vs ours +0.050 (-0.015 to +0.128)
+M1_MCNN                        AUROC 0.728 (0.627-0.817)  vs ours -0.011 (-0.091 to +0.079)
+M2_ResNet1D                    AUROC 0.733 (0.631-0.830)  vs ours -0.006 (-0.087 to +0.089)
+M3_PatchTST_scratch            AUROC 0.660 (0.539-0.767)  vs ours -0.078 (-0.202 to +0.045)
+M4_PatchTST_pretrained         AUROC 0.688 (0.572-0.792)  vs ours -0.050 (-0.144 to +0.048)
