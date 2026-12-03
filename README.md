@@ -1,4 +1,5 @@
 # CTG-Escalate
+https://huggingface.co/spaces/wqerer/ctg-escalate
 
 **A second reader for labour-ward CTG that flags traces for senior review, says "fix the signal first" when a trace is unreadable instead of guessing, and reports exactly how many acidemic births it would miss per 100 labours.**
 
